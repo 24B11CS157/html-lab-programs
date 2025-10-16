@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Date Object Table Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    input[type="datetime-local"] {
+      padding: 10px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-left: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #aaa;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #f0f0f0;
+    }
+  </style>
+</head>
+<body>
+  <h2>JavaScript Date Object Demo</h2>
+  <label for="dateInput">Choose a date and time (optional):</label>
+  <input type="datetime-local" id="dateInput">
+  <button onclick="showDateInfo()">Show Date Info</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Property</th>
+        <th>Value</th>
+      </tr>
+    </thead>
+    <tbody id="outputTable"></tbody>
+  </table>
+
+  <script>
+    function showDateInfo() {
+      const inputValue = document.getElementById("dateInput").value;
+      const date = inputValue ? new Date(inputValue) : new Date();
+
+      const properties = [
+        { label: "Full Date", value: date.toDateString() },
+        { label: "Time", value: date.toTimeString() },
+        { label: "Year", value: date.getFullYear() },
+        { label: "Month (0-based)", value: date.getMonth() },
+        { label: "Date", value: date.getDate() },
+        { label: "Day of Week (0=Sun)", value: date.getDay() },
+        { label: "Hours", value: date.getHours() },
+        { label: "Minutes", value: date.getMinutes() },
+        { label: "Seconds", value: date.getSeconds() },
+        { label: "Milliseconds", value: date.getMilliseconds() },
+        { label: "Timezone Offset (in mins)", value: date.getTimezoneOffset() }
+      ];
+
+      const rows = properties.map(prop =>
+        `<tr><td>${prop.label}</td><td>${prop.value}</td></tr>`
+      ).join("");
+
+      document.getElementById("outputTable").innerHTML = rows;
+    }
+  </script>
+</body>
+</html>

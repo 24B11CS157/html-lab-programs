@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Interactive String Object Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    input[type="text"] {
+      width: 60%;
+      padding: 10px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-left: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #aaa;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #f0f0f0;
+    }
+    #stringTable td:last-child {
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+  <script>
+    function showStringOperations() {
+      const input = document.getElementById("userInput").value;
+      if (input.trim() === "") {
+        alert("Please enter a string to analyze.");
+        return;
+      }
+
+      const operations = [
+        { label: "Original Text", value: `'${input}'` },
+        { label: "Length", value: input.length },
+        { label: "Trimmed", value: `'${input.trim()}'` },
+        { label: "Uppercase", value: input.toUpperCase() },
+        { label: "Lowercase", value: input.toLowerCase() },
+        { label: "Character at index 5", value: input.length > 5 ? `'${input.charAt(5)}'` : "N/A" },
+        { label: "Index of 'Powerful'", value: input.indexOf("Powerful") },
+        { label: "Includes 'Script'", value: input.includes("Script") },
+        { label: "Replace 'Powerful' with 'Amazing'", value: input.replace("Powerful", "Amazing") },
+        { label: "Slice (2,12)", value: input.slice(2, 12) },
+        { label: "Substring (2,12)", value: input.substring(2, 12) },
+        { label: "Split into words", value: input.trim().split(" ").join(" | ") }
+      ];
+
+      const tableRows = operations.map(op =>
+        `<tr><td>${op.label}</td><td>${op.value}</td></tr>`
+      ).join("");
+
+      document.getElementById("stringTable").innerHTML = tableRows;
+    }
+  </script>
+</head>
+<body>
+  <h2>JavaScript String Object Demo</h2>
+  <input type="text" id="userInput" placeholder="Enter your string here">
+  <button onclick="showStringOperations()">Run String Operations</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Operation</th>
+        <th>Result</th>
+      </tr>
+    </thead>
+    <tbody id="stringTable"></tbody>
+  </table>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Calculator Object Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    input {
+      padding: 8px;
+      margin: 5px;
+      width: 120px;
+    }
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+    }
+    #output {
+      margin-top: 20px;
+      font-weight: bold;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+  <h2>Simple Calculator Using Object</h2>
+
+  <input type="number" id="inputA" placeholder="Number 1">
+  <input type="number" id="inputB" placeholder="Number 2"><br>
+  <button onclick="performCalculation()">Calculate</button>
+
+  <div id="output"></div>
+
+  <script>
+    const calculator = {
+      add(a, b) {
+        return a + b;
+      },
+      subtract(a, b) {
+        return a - b;
+      },
+      multiply(a, b) {
+        return a * b;
+      },
+      divide(a, b) {
+        return b !== 0 ? (a / b).toFixed(2) : "Cannot divide by zero";
+      }
+    };
+
+    function performCalculation() {
+      const numA = parseFloat(document.getElementById("inputA").value);
+      const numB = parseFloat(document.getElementById("inputB").value);
+
+      if (isNaN(numA) || isNaN(numB)) {
+        alert("Please enter valid numbers.");
+        return;
+      }
+
+      const results = [
+        `Add: ${calculator.add(numA, numB)}`,
+        `Subtract: ${calculator.subtract(numA, numB)}`,
+        `Multiply: ${calculator.multiply(numA, numB)}`,
+        `Divide: ${calculator.divide(numA, numB)}`
+      ];
+
+      document.getElementById("output").innerHTML = results.join("<br>");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Class Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    input {
+      padding: 8px;
+      margin: 5px 0;
+      width: 250px;
+    }
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+    }
+    #output {
+      margin-top: 20px;
+      border: 1px solid #ccc;
+      padding: 15px;
+      background-color: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+  <h2>Student Object Demo (Using Class)</h2>
+
+  <label for="studentName">Name:</label><br>
+  <input type="text" id="studentName" placeholder="Enter name"><br>
+
+  <label for="studentAge">Age:</label><br>
+  <input type="number" id="studentAge" placeholder="Enter age"><br>
+
+  <label for="studentCourse">Course:</label><br>
+  <input type="text" id="studentCourse" placeholder="Enter course"><br>
+
+  <button onclick="createStudent()">Create Student</button>
+
+  <div id="output"></div>
+
+  <script>
+    class Student {
+      constructor(name, age, course) {
+        this.name = name;
+        this.age = age;
+        this.course = course;
+      }
+
+      getCourse() {
+        return this.course;
+      }
+
+      setCourse(newCourse) {
+        this.course = newCourse;
+      }
+
+      displayDetails() {
+        return `
+          <strong>Name:</strong> ${this.name}<br>
+          <strong>Age:</strong> ${this.age}<br>
+          <strong>Course:</strong> ${this.course}
+        `;
+      }
+    }
+
+    function createStudent() {
+      const name = document.getElementById("studentName").value.trim();
+      const age = document.getElementById("studentAge").value.trim();
+      const course = document.getElementById("studentCourse").value.trim();
+
+      if (!name || !age || !course) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      const student = new Student(name, age, course);
+      student.setCourse(`Updated to: ${course}`); // Demonstrating setter
+
+      document.getElementById("output").innerHTML = `
+        <strong>Student Details:</strong><br>${student.displayDetails()}<br><br>
+        <strong>Access Course using Getter:</strong> ${student.getCourse()}
+      `;
+    }
+  </script>
+</body>
+</html>

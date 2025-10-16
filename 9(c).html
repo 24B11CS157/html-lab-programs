@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Registration Form Validation</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+padding: 20px;
+}
+input {
+padding: 8px;
+margin: 5px 0;
+width: 300px;
+}
+button {
+padding: 10px 20px;
+margin-top: 10px;
+}
+.error {
+color: red;
+font-size: 14px;
+}
+.success {color: green;
+font-weight: bold;
+}
+</style>
+</head>
+<body>
+<h2>Registration Page</h2>
+<label>Name:</label><br>
+<input type="text" id="name" placeholder="Enter your name"><br>
+<span id="nameError" class="error"></span><br>
+<label>Mobile:</label><br>
+<input type="text" id="mobile" placeholder="Enter 10-digit mobile number"><br>
+<span id="mobileError" class="error"></span><br>
+<label>Email:</label><br>
+<input type="text" id="email" placeholder="Enter your email"><br>
+<span id="emailError" class="error"></span><br>
+<button onclick="validateForm()">Submit</button>
+<p id="result" class="success"></p>
+<script>
+function validateForm() {
+const name = document.getElementById("name").value.trim();
+const mobile = document.getElementById("mobile").value.trim();
+const email = document.getElementById("email").value.trim();const namePattern = /^[A-Za-z][A-Za-z0-9]{5,}$/;
+const mobilePattern = /^[0-9]{10}$/;
+const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-z]{2,}$/;
+let valid = true;
+// Name validation
+if (!namePattern.test(name)) {
+document.getElementById("nameError").innerText = "Invalid name. Must start
+with a letter and be at least 6 characters.";
+valid = false;
+} else {
+document.getElementById("nameError").innerText = "";
+}
+// Mobile validation
+if (!mobilePattern.test(mobile)) {
+document.getElementById("mobileError").innerText = "Invalid mobile number.
+Must be exactly 10 digits.";
+valid = false;
+} else {
+document.getElementById("mobileError").innerText = "";
+}
+// Email validation
+if (!emailPattern.test(email)) {
+document.getElementById("emailError").innerText = "Invalid email format. Must
+follow xxxxxx@xxxxx.xxx";
+valid = false;
+} else {
+document.getElementById("emailError").innerText = "";
+}// Final result
+if (valid) {
+document.getElementById("result").innerText = "✅ All ﬁelds are valid.
+Registration successful!";
+} else {
+document.getElementById("result").innerText = "";
+}
+}
+</script>
+</body>
+</html>

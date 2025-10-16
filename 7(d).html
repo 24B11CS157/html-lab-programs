@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Math Object Table Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #999;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #f0f0f0;
+    }
+    #mathTable td:last-child {
+      font-weight: bold;
+      color: green;
+    }
+  </style>
+  <script>
+    function showMathOperations() {
+      const number = parseFloat(document.getElementById("input").value) || 0;
+
+      const operations = [
+        { label: "Math.PI", value: Math.PI },
+        { label: "Math.E", value: Math.E },
+        { label: `Math.round(${number})`, value: Math.round(number) },
+        { label: `Math.floor(${number})`, value: Math.floor(number) },
+        { label: `Math.ceil(${number})`, value: Math.ceil(number) },
+        { label: "Math.sqrt(64)", value: Math.sqrt(64) },
+        { label: "Math.pow(2, 5)", value: Math.pow(2, 5) },
+        { label: "Math.abs(-7)", value: Math.abs(-7) },
+        { label: "Math.max(10, 30, 20, 5)", value: Math.max(10, 30, 20, 5) },
+        { label: "Math.min(10, 30, 20, 5)", value: Math.min(10, 30, 20, 5) },
+        { label: "Math.random()", value: Math.random().toFixed(4) }
+      ];
+
+      const tableBody = operations.map(op => 
+        `<tr><td>${op.label}</td><td>${op.value}</td></tr>`
+      ).join("");
+
+      document.getElementById("mathTable").innerHTML = tableBody;
+    }
+  </script>
+</head>
+<body>
+  <h2>JavaScript Math Object Demo</h2>
+  <input id="input" type="number" placeholder="Enter a number">
+  <button onclick="showMathOperations()">Show Math Results</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Operation</th>
+        <th>Result</th>
+      </tr>
+    </thead>
+    <tbody id="mathTable"></tbody>
+  </table>
+</body>
+</html>

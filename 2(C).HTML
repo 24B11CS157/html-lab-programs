@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Extended Student Registration Form</title>
+    <style>
+        body {
+            background-color: #f0f8ff; /* Light blue background */
+            font-family: Arial, sans-serif;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            background-color: #ffffff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        caption {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #e0e0e0;
+        }
+        input[type="submit"], input[type="reset"] {
+            padding: 8px 16px;
+            margin: 5px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover, input[type="reset"]:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h2>Extended Student Registration Form</h2>
+    <form action="#" method="post" enctype="multipart/form-data">
+        <table border="1">
+            <caption>Student Details</caption>
+            <tr>
+                <th>Full Name:</th>
+                <td><input type="text" name="fullname" placeholder="Enter full name" required></td>
+            </tr>
+            <tr>
+                <th>Email:</th>
+                <td><input type="email" name="email" placeholder="example@email.com" required></td>
+            </tr>
+            <tr>
+                <th>Password:</th>
+                <td><input type="password" name="password" required></td>
+            </tr>
+            <tr>
+                <th>Mobile Number:</th>
+                <td><input type="tel" name="phone" pattern="[0-9]{10}" placeholder="10-digit number" required></td>
+            </tr>
+            <tr>
+                <th>Age:</th>
+                <td><input type="number" name="age" min="17" max="30" required></td>
+            </tr>
+            <tr>
+                <th>Date of Birth:</th>
+                <td><input type="date" name="dob" required></td>
+            </tr>
+            <tr>
+                <th>Gender:</th>
+                <td>
+                    <label><input type="radio" name="gender" value="Male" required> Male</label>
+                    <label><input type="radio" name="gender" value="Female"> Female</label>
+                    <label><input type="radio" name="gender" value="Other"> Other</label>
+                </td>
+            </tr>
+            <tr>
+                <th>Courses Interested:</th>
+                <td>
+                    <label><input type="checkbox" name="course[]" value="C"> C</label>
+                    <label><input type="checkbox" name="course[]" value="C++"> C++</label>
+                    <label><input type="checkbox" name="course[]" value="Java"> Java</label>
+                    <label><input type="checkbox" name="course[]" value="Python"> Python</label>
+                    <label><input type="checkbox" name="course[]" value="Web"> Web Development</label>
+                </td>
+            </tr>
+            <tr>
+                <th>Branch:</th>
+                <td>
+                    <select name="branch" required>
+                        <option value="">--Select Branch--</option>
+                        <option value="CSE">Computer Science</option>
+                        <option value="ECE">Electronics</option>
+                        <option value="EEE">Electrical</option>
+                        <option value="MECH">Mechanical</option>
+                        <option value="CIVIL">Civil</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <th>College Website:</th>
+                <td><input type="url" name="website" placeholder="https://www.example.com"></td>
+            </tr>
+            <tr>
+                <th>Address:</th>
+                <td><textarea name="address" rows="4" cols="30" placeholder="Enter your address" required></textarea></td>
+            </tr>
+            <tr>
+                <th>Upload Resume:</th>
+                <td><input type="file" name="resume" accept=".pdf,.doc,.docx" required></td>
+            </tr>
+            <tr>
+                <th>Preferred Time Slot:</th>
+                <td><input type="time" name="timeslot"></td>
+            </tr>
+            <tr>
+                <th>Skill Level (0-10):</th>
+                <td><input type="range" name="skill" min="0" max="10"></td>
+            </tr>
+            <tr>
+                <th>Favorite Color:</th>
+                <td><input type="color" name="color"></td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <input type="hidden" name="registration_type" value="student">
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center">
+                    <input type="submit" value="Submit">
+                    <input type="reset" value="Reset">
+                </td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>RegExp Email Validation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    input[type="text"] {
+      width: 60%;
+      padding: 10px;
+      font-size: 16px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #aaa;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #f0f0f0;
+    }
+    #status {
+      font-weight: bold;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Email Validation using RegExp Object</h2>
+  <input type="text" id="emailInput" placeholder="Enter email" oninput="validateEmail()">
+  <div id="status"></div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Property / Method</th>
+        <th>Result</th>
+      </tr>
+    </thead>
+    <tbody id="resultTable"></tbody>
+  </table>
+
+  <script>
+    function validateEmail() {
+      const email = document.getElementById("emailInput").value;
+      const pattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-z]{2,}$/i;
+      const regex = new RegExp(pattern);
+
+      const isValid = regex.test(email);
+      const match = email.match(regex);
+      const execResult = regex.exec(email);
+
+      document.getElementById("status").innerText = isValid
+        ? "✅ Valid Email"
+        : "❌ Invalid Email";
+
+      const rows = [
+        { label: "Match", value: match ? match[0] : "No match" },
+        { label: "Exec Output", value: execResult ? execResult[0] : "No match" },
+        { label: "RegExp Source", value: regex.source },
+        { label: "Global Flag", value: regex.global },
+        { label: "Ignore Case", value: regex.ignoreCase },
+        { label: "Multiline", value: regex.multiline }
+      ];
+
+      const tableContent = rows.map(row =>
+        `<tr><td>${row.label}</td><td>${row.value}</td></tr>`
+      ).join("");
+
+      document.getElementById("resultTable").innerHTML = tableContent;
+    }
+  </script>
+</body>
+</html>

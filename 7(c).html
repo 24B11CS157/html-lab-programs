@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Array Operations Table</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #aaa;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #f0f0f0;
+    }
+    #finalArray {
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+  <script>
+    function showArrayOperations() {
+      const fruits = ["Apple", "Banana", "Mango"];
+      const original = [...fruits];
+      const length = fruits.length;
+
+      fruits.push("Orange");
+      const popped = fruits.pop();
+
+      fruits.unshift("Strawberry");
+      const shifted = fruits.shift();
+
+      const index = fruits.indexOf("Banana");
+      const joined = fruits.join(" | ");
+      const finalArray = fruits;
+
+      document.getElementById("original").innerText = original.join(", ");
+      document.getElementById("length").innerText = length;
+      document.getElementById("popped").innerText = popped;
+      document.getElementById("shifted").innerText = shifted;
+      document.getElementById("index").innerText = index;
+      document.getElementById("joined").innerText = joined;
+      document.getElementById("finalArray").innerText = finalArray.join(", ");
+    }
+  </script>
+</head>
+<body>
+  <h2>Array Operations Demo (Table Format)</h2>
+  <button onclick="showArrayOperations()">Run Array Operations</button>
+  <table>
+    <tr>
+      <th>Operation</th>
+      <th>Result</th>
+    </tr>
+    <tr>
+      <td>Original Array</td>
+      <td id="original"></td>
+    </tr>
+    <tr>
+      <td>Length</td>
+      <td id="length"></td>
+    </tr>
+    <tr>
+      <td>Popped Element</td>
+      <td id="popped"></td>
+    </tr>
+    <tr>
+      <td>Shifted Element</td>
+      <td id="shifted"></td>
+    </tr>
+    <tr>
+      <td>Index of "Banana"</td>
+      <td id="index"></td>
+    </tr>
+    <tr>
+      <td>Joined Array</td>
+      <td id="joined"></td>
+    </tr>
+    <tr>
+      <td>Final Array</td>
+      <td id="finalArray"></td>
+    </tr>
+  </table>
+</body>
+</html>

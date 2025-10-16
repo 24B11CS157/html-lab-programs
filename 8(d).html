@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Loop Selector Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    select, button {
+      padding: 10px;
+      font-size: 16px;
+      margin-right: 10px;
+    }
+    .output {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #ccc;
+      background-color: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+  <h2>Select Loop to Display Object Data</h2>
+
+  <select id="loopSelector">
+    <option value="for-in">for-in</option>
+    <option value="forEach">forEach</option>
+    <option value="for-of">for-of</option>
+  </select>
+  <button onclick="displayStudentData()">Run Selected Loop</button>
+
+  <div class="output" id="outputArea"></div>
+
+  <script>
+    const student = {
+      name: "mohan",
+      age: 19,
+      course: "Web Development"
+    };
+
+    function displayStudentData() {
+      const selectedLoop = document.getElementById("loopSelector").value;
+      let result = "";
+
+      switch (selectedLoop) {
+        case "for-in":
+          for (const key in student) {
+            result += `${key}: ${student[key]}<br>`;
+          }
+          break;
+
+        case "forEach":
+          Object.entries(student).forEach(([key, value]) => {
+            result += `${key}: ${value}<br>`;
+          });
+          break;
+
+        case "for-of":
+          for (const value of Object.values(student)) {
+            result += `${value}<br>`;
+          }
+          break;
+
+        default:
+          result = "Invalid loop type selected.";
+      }
+
+      document.getElementById("outputArea").innerHTML = result;
+    }
+  </script>
+</body>
+</html>

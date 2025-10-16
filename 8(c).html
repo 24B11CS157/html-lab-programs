@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Loop Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    .section {
+      margin-bottom: 20px;
+    }
+    .output {
+      font-weight: bold;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+  <h2>Print Numbers 1 to 10 Using Loops</h2>
+  <button onclick="runAllLoops()">Run All Loops</button>
+
+  <div class="section">
+    <h3>Using <code>for</code> loop:</h3>
+    <p id="forLoopOutput" class="output"></p>
+  </div>
+
+  <div class="section">
+    <h3>Using <code>while</code> loop:</h3>
+    <p id="whileLoopOutput" class="output"></p>
+  </div>
+
+  <div class="section">
+    <h3>Using <code>do-while</code> loop:</h3>
+    <p id="doWhileLoopOutput" class="output"></p>
+  </div>
+
+  <script>
+    function runAllLoops() {
+      // For loop
+      const forOutput = Array.from({ length: 10 }, (_, i) => i + 1).join(" ");
+      document.getElementById("forLoopOutput").innerText = forOutput;
+
+      // While loop
+      let whileOutput = "";
+      let i = 1;
+      while (i <= 10) {
+        whileOutput += i + " ";
+        i++;
+      }
+      document.getElementById("whileLoopOutput").innerText = whileOutput;
+
+      // Do-while loop
+      let doWhileOutput = "";
+      let j = 1;
+      do {
+        doWhileOutput += j + " ";
+        j++;
+      } while (j <= 10);
+      document.getElementById("doWhileLoopOutput").innerText = doWhileOutput;
+    }
+  </script>
+</body>
+</html>
